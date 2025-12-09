@@ -15,6 +15,7 @@ def test_read_blosc(
     warmup_rounds,
     store_path,
     chunk_size,
+    shard_size,
     blosc_clevel,
     blosc_shuffle,
     blosc_cname,
@@ -32,6 +33,7 @@ def test_read_blosc(
         store_path=store_path,
         overwrite=True,
         chunks=(chunk_size, chunk_size, chunk_size),
+        shards=(shard_size, shard_size, shard_size),
         compressor=blosc_compressor,
         zarr_spec=zarr_spec,
     )
@@ -53,6 +55,7 @@ def test_read_blosc(
         image,
         store_path,
         chunk_size,
+        shard_size,
         blosc_clevel,
         blosc_shuffle,
         blosc_cname,
@@ -68,6 +71,7 @@ def test_read_gzip(
     warmup_rounds,
     store_path,
     chunk_size,
+    shard_size,
     gzip_level,
     zarr_spec,
 ):
@@ -83,6 +87,7 @@ def test_read_gzip(
         store_path=store_path,
         overwrite=True,
         chunks=(chunk_size, chunk_size, chunk_size),
+        shards=(shard_size, shard_size, shard_size),
         compressor=gzip_compressor,
         zarr_spec=zarr_spec,
     )
@@ -101,7 +106,7 @@ def test_read_gzip(
     )
 
     validate_zarr.validate_gzip_zarr_metadata(
-        image, store_path, chunk_size, gzip_level, zarr_spec
+        image, store_path, chunk_size, shard_size, gzip_level, zarr_spec
     )
 
 
@@ -113,6 +118,7 @@ def test_read_zstd(
     warmup_rounds,
     store_path,
     chunk_size,
+    shard_size,
     zstd_level,
     zarr_spec,
 ):
@@ -128,6 +134,7 @@ def test_read_zstd(
         store_path=store_path,
         overwrite=True,
         chunks=(chunk_size, chunk_size, chunk_size),
+        shards=(shard_size, shard_size, shard_size),
         compressor=zstd_compressor,
         zarr_spec=zarr_spec,
     )
@@ -146,7 +153,7 @@ def test_read_zstd(
     )
 
     validate_zarr.validate_zstd_zarr_metadata(
-        image, store_path, chunk_size, zstd_level, zarr_spec
+        image, store_path, chunk_size, shard_size, zstd_level, zarr_spec
     )
 
 
@@ -158,6 +165,7 @@ def test_read_no_compressor(
     warmup_rounds,
     store_path,
     chunk_size,
+    shard_size,
     no_compressor,
     zarr_spec,
 ):
@@ -172,6 +180,7 @@ def test_read_no_compressor(
         store_path=store_path,
         overwrite=True,
         chunks=(chunk_size, chunk_size, chunk_size),
+        shards=(shard_size, shard_size, shard_size),
         compressor=None,
         zarr_spec=zarr_spec,
     )
@@ -190,5 +199,5 @@ def test_read_no_compressor(
     )
 
     validate_zarr.validate_no_compressor_zarr_metadata(
-        image, store_path, chunk_size, zarr_spec
+        image, store_path, chunk_size, shard_size, zarr_spec
     )

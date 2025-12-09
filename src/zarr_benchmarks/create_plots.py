@@ -348,6 +348,10 @@ def create_read_write_plots(
         & (read_write_benchmarks.zarr_spec == zarr_format)
     ]
 
+    print(read_write_benchmarks.group)
+    print(read_write_benchmarks.chunk_size)
+    print(read_write_benchmarks.zarr_spec)
+
     spec_str = f"Zarr format v{zarr_format}"
 
     plot_relplot_benchmarks(
@@ -395,15 +399,17 @@ def create_plots_for_image(image_dir: Path, json_ids: list[str] | None) -> None:
         for result_json in results_path.glob("*.json"):
             all_ids.append(result_json.stem.split("_")[0])
 
-        json_ids = sorted(all_ids)[-3:]
+        json_ids = sorted(all_ids)[-1]#[-3:]
 
-    zarr_v2_path = results_path / f"{json_ids[0]}_zarr-python-v2.json"
-    zarr_v3_path = results_path / f"{json_ids[1]}_zarr-python-v3.json"
-    tensorstore_path = results_path / f"{json_ids[2]}_tensorstore.json"
+    #zarr_v2_path = results_path / f"{json_ids[0]}_zarr-python-v2.json"
+    #zarr_v3_path = results_path / f"{json_ids[1]}_zarr-python-v3.json"
+    #tensorstore_path = results_path / f"{json_ids[2]}_tensorstore.json"
+    tensorstore_path = results_path / f"{json_ids}_tensorstore.json"
+    print(tensorstore_path)
 
     package_paths_dict = {
-        "zarr_python_2": zarr_v2_path,
-        "zarr_python_3": zarr_v3_path,
+        #"zarr_python_2": zarr_v2_path,
+        #"zarr_python_3": zarr_v3_path,
         "tensorstore": tensorstore_path,
     }
 
@@ -442,6 +448,8 @@ def create_all_plots(
 
     image_dirs = [sub_path for sub_path in result_path.iterdir() if sub_path.is_dir()]
     for image_dir in image_dirs:
+        if str(image_dir).split("/")[-1] == ".ipynb_checkpoints":
+            continue
         create_plots_for_image(image_dir, json_ids)
 
 

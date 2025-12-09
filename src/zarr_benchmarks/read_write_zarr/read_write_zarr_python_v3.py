@@ -40,6 +40,7 @@ def write_zarr_array(
         store=store_path,
         shape=image.shape,
         chunks=chunks,
+        shards=chunks, # change to shards soon
         dtype=image.dtype,
         compressors=compressor,
         zarr_format=zarr_spec,

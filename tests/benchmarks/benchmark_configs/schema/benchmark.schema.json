@@ -32,6 +32,34 @@
         }
       ]
     },
+    "shard_size": {
+      "description": "The shard sizes to use for writing zarr arrays",
+      "anyOf": [
+        {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        {
+          "type": "object",
+          "properties": {
+            "min": {
+              "description": "Minimum chunk size",
+              "type": "integer",
+              "minimum": 1
+            },
+            "max": {
+              "description": "Maximum chunk size",
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "required": ["min", "max"]
+        }
+      ]
+    },
     "blosc_clevel": {
       "description": "The compression levels of blosc",
       "anyOf": [
@@ -158,6 +186,7 @@
   "additionalProperties": false,
   "required": [
     "chunk_size",
+    "shard_size",
     "blosc_clevel",
     "blosc_shuffle",
     "blosc_cname",

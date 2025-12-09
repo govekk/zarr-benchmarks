@@ -70,7 +70,7 @@ def image(request):
 
     match image_type:
         case "dev":
-            return np.random.rand(128, 128, 128)
+            return np.random.rand(256, 256, 256) # np.random.rand(128, 128, 128)
         case "heart":
             return get_heart()
         case "dense":
@@ -90,7 +90,7 @@ def store_path():
 def _expand_min_max(config: dict) -> dict:
     """Expand min/max keys in config to a list of the full range of values."""
 
-    for key in ["chunk_size", "blosc_clevel", "gzip_level", "zstd_level"]:
+    for key in ["chunk_size", "shard_size", "blosc_clevel", "gzip_level", "zstd_level"]:
         values = config[key]
         if "min" in values and "max" in values:
             config[key] = range(values["min"], values["max"] + 1)

@@ -78,6 +78,7 @@ def _write_zarr_array_v3(
     store_path: pathlib.Path,
     *,
     chunks: tuple[int],
+    shards: tuple[int],
     compressor: dict | None,
     write_empty_chunks: bool = True,
 ) -> None:
@@ -95,15 +96,29 @@ def _write_zarr_array_v3(
                 "shape": image.shape,
                 "chunk_grid": {
                     "name": "regular",
-                    "configuration": {"chunk_shape": chunks},
+                    "configuration": {"chunk_shape": shards},
                 },
                 "codecs": (
                     [
-                        {"name": "bytes", "configuration": {"endian": "little"}},
-                        compressor,
+                        {"name": "sharding_indexed",
+                            "configuration": {
+                                "chunk_shape": chunks,
+                                "codecs": [{"name": "bytes"}, compressor],
+                                "index_codecs": [{"name": "bytes", "configuration": {"endian": "little"}}, {"name": "crc32c"}]
+                            }
+                        }
                     ]
+                    
                     if compressor is not None
-                    else [{"name": "bytes", "configuration": {"endian": "little"}}]
+                    else [
+                        {"name": "sharding_indexed",
+                            "configuration": {
+                                "chunk_shape": chunks,
+                                "codecs": [{"name": "bytes"}],
+                                "index_codecs": [{"name": "bytes", "configuration": {"endian": "little"}}, {"name": "crc32c"}]
+                            }
+                        }
+                    ]
                 ),
                 "fill_value": 0,
             },
@@ -123,6 +138,7 @@ def write_zarr_array(
     *,
     overwrite: bool,
     chunks: tuple[int],
+    shards: tuple[int],
     compressor: dict | None,
     write_empty_chunks: bool = True,
     zarr_spec: Literal[2, 3],
@@ -144,6 +160,7 @@ def write_zarr_array(
             image,
             store_path,
             chunks=chunks,
+            shards=shards,
             compressor=compressor,
             write_empty_chunks=write_empty_chunks,
         )
